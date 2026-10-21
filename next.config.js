@@ -24,7 +24,8 @@ const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 const nextConfig = {
   reactStrictMode: true,
   images: {
-    unoptimized: process.env.NODE_ENV === 'development',
+    // Serve original images directly to avoid Vercel's transformation quota.
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",
