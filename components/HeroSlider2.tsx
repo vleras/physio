@@ -16,7 +16,8 @@ const heroImages = [
   "/images/Pro_Physio_2.png",
   "/images/All_Products.png",
 ];
-const mobileHeroImages = ["/images/mobile-comeback.png", ...heroImages];
+const mobileHeroImages = ["/images/black-friday-mobile-square.jpeg", "/images/mobile-comeback.png", ...heroImages];
+const desktopHeroImages = ["/images/black-friday-banner-en.webp", ...heroImages];
 
 export default function HeroSlider2() {
   const t = useTranslations("common");
@@ -32,7 +33,7 @@ export default function HeroSlider2() {
     return () => media.removeEventListener("change", update);
   }, []);
 
-  const slides = isMobile ? mobileHeroImages : heroImages;
+  const slides = isMobile ? mobileHeroImages : desktopHeroImages;
 
   useEffect(() => {
     setCurrentIndex(0);
@@ -56,7 +57,7 @@ export default function HeroSlider2() {
   };
 
   const nextSlide = () => {
-    setCurrentIndex((prev) => (prev + 1) % heroImages.length);
+    setCurrentIndex((prev) => (prev + 1) % slides.length);
     setIsAutoPlaying(false);
     setTimeout(() => setIsAutoPlaying(true), 10000);
   };
@@ -76,20 +77,33 @@ export default function HeroSlider2() {
           <div
             key={index}
             className={`hero-slide ${index === currentIndex ? "active" : ""}`}
+            style={image.includes("black-friday") ? { animation: "none", transform: "none" } : undefined}
           >
             <Image
               src={image}
               alt={`Hero slide ${index + 1}`}
               fill
               sizes="100vw"
-              style={{ objectFit: "cover" }}
+              style={{
+                objectFit: image.includes("black-friday") ? "contain" : "cover",
+                backgroundColor: image.includes("black-friday") ? "#020e17" : undefined,
+                transform: image.includes("black-friday") ? "none" : undefined,
+              }}
               priority={index === 0}
               quality={75}
             />
-            {index === 0 && !isMobile && (
+            {image.includes("black-friday") && (
+              <Link
+                href="/products"
+                aria-label="Shop Black Friday products"
+                tabIndex={index === currentIndex ? 0 : -1}
+                style={{ position: "absolute", inset: 0, zIndex: 1 }}
+              />
+            )}
+            {image === "/images/Recovery-Boots.png" && !isMobile && (
               <Link className="hero-buy-now-bottom" href="/products">Buy Now</Link>
             )}
-            {index === 0 && isMobile && <Link className="mobile-comeback-title-button" href="/products">Buy Now</Link>}
+            {image === "/images/mobile-comeback.png" && isMobile && <Link className="mobile-comeback-title-button" href="/products">Buy Now</Link>}
           </div>
         ))}
       </div>
